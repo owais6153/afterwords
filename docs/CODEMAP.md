@@ -1,0 +1,21 @@
+# Code map
+
+- `app/page.tsx` — homepage data loading.
+- `app/book/[id]/page.tsx` — book detail and cover.
+- `app/read/[id]/page.tsx`, `components/reader.tsx` — EPUB reader/progress.
+- `app/api/books/[id]/route.ts` — rights-checked signed EPUB redirect.
+- `components/explore-app.tsx` — search, filters, shelves, hero.
+- `components/book-card.tsx` — catalogue card.
+- `components/book-cover.tsx` — shared image/fallback renderer.
+- `lib/books.ts` — cached Supabase catalogue queries and shelf grouping.
+- `lib/cover-url.ts` — cover URL security/allowlist policy.
+- `lib/offline-books.ts` — IndexedDB EPUB storage.
+- `scripts/import-gutenberg.mjs` — independent metadata snapshot importer.
+- `supabase/schema.sql` — tables, indexes, RLS, Storage bucket.
+- `public/sw.js` — app-shell/offline caching.
+- `components/audio-home.tsx` — featured recording, category links, and Explore shelves.
+- `components/audio-browse.tsx` — shared paginated search and category pages.
+- `components/audiobook-player.tsx` — chapter playback, speed, seeking, and resume.
+- `lib/listening-state.ts` — device-local interests and listening history.
+- `lib/audiobooks.ts` — public audiobook query/filter helpers.
+- `scripts/import-audiobooks-librivox.mjs` / `scripts/import-audiobooks-archive.mjs` — resumable source importers.

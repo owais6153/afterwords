@@ -1,0 +1,6 @@
+'use client';
+import { useEffect,useState } from 'react';
+import Link from 'next/link';
+import { BookOpen, Trash2 } from 'lucide-react';
+import { listSavedBooks,removeSavedBook,type SavedBook } from '@/lib/offline-books';
+export function LibraryClient(){const [books,setBooks]=useState<SavedBook[]>([]);const [loaded,setLoaded]=useState(false);async function refresh(){try{setBooks(await listSavedBooks());}catch{}setLoaded(true);}useEffect(()=>{refresh();},[]);async function remove(slug:string){await removeSavedBook(slug);await refresh();}if(!loaded)return <p className="muted">Loading your saved books…</p>;if(!books.length)return <div className="library-empty"><BookOpen size={34}/><h2>No offline books yet</h2><p>Open a book’s details and choose “Download for offline” to add it here.</p><Link className="btn btn-light" href="/">Discover books</Link></div>;return <div className="saved-grid">{books.map(book=><article className="saved-card" key={book.slug}><div className="saved-meta"><strong>{book.title}</strong><small>Saved {new Date(book.savedAt).toLocaleDateString()}</small></div><a href={`/read/${book.slug}`} className="btn btn-light"><BookOpen size={16}/> Read</a><button className="icon-button" onClick={()=>remove(book.slug)} aria-label={`Remove ${book.title}`}><Trash2 size={17}/></button></article>)}</div>;}

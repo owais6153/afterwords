@@ -1,0 +1,36 @@
+{
+  "name": "afterword",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "import:books": "node --env-file=.env.local scripts/import-gutenberg.mjs",
+    "import:books:500": "node --env-file=.env.local scripts/import-gutenberg.mjs --limit=500",
+    "import:books:10k": "node --env-file=.env.local scripts/import-gutenberg.mjs --limit=10000",
+    "import:books:all": "node --env-file=.env.local scripts/import-gutenberg.mjs --all"
+    ,"import:standard-ebooks": "node --env-file=.env.local scripts/import-standard-ebooks.mjs"
+    ,"books:report": "node --env-file=.env.local scripts/generate-library-report.mjs"
+    ,"import:audiobooks:librivox": "node --env-file=.env.local scripts/import-audiobooks-librivox.mjs"
+    ,"import:audiobooks:archive": "node --env-file=.env.local scripts/import-audiobooks-archive.mjs"
+    ,"import:audiobooks:all": "npm run import:audiobooks:librivox && npm run import:audiobooks:archive"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.89.0",
+    "epubjs": "^0.3.93",
+    "lucide-react": "^0.562.0",
+    "next": "16.4.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5.9.3"
+  }
+}
